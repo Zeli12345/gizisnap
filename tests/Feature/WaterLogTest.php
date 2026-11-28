@@ -58,6 +58,8 @@ class WaterLogTest extends TestCase
     {
         $user = $this->onboardedUser();
 
+        $this->travelTo(today()->setTime(13, 0));
+
         $user->waterLogs()->create(['amount_ml' => 200, 'logged_at' => now()->subHour()]);
         $user->waterLogs()->create(['amount_ml' => 300, 'logged_at' => now()]);
         $user->waterLogs()->create(['amount_ml' => 500, 'logged_at' => now()->subDay()]);
